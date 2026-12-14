@@ -35,7 +35,7 @@ def digest_of(path):
 def jpeg_dimensions(path):
     with open(path, "rb") as stream:
         data = stream.read()
-    if data[:2] != b"\xff\xd8":
+    if data[:2] != b"\xff\xd8" or data[-2:] != b"\xff\xd9":
         return None
     pos = 2
     while pos + 9 < len(data):
@@ -66,7 +66,7 @@ def run():
         print("picture exceeds the 1 MiB cap", file=sys.stderr)
         return 1
     if jpeg_dimensions(target) != EXPECTED:
-        print("picture is not a 1024x1024 JPEG", file=sys.stderr)
+        print("picture is not a whole 1024x1024 JPEG", file=sys.stderr)
         return 1
     return 0
 
